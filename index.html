@@ -1,0 +1,920 @@
+Here's the complete code — copy everything below:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>GRIND — Healthy Lifestyle</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GRIND" />
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkdSSU5EIiwKICAic2hvcnRfbmFtZSI6ICJHUklORCIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGEwYTBjIiwKICAidGhlbWVfY29sb3IiOiAiI2M4ZmYwMCIKfQ==" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0c;
+    --surface: #111115;
+    --card: #16161c;
+    --border: #222230;
+    --accent: #c8ff00;
+    --accent2: #7c3aed;
+    --accent3: #06b6d4;
+    --text: #f0f0f5;
+    --muted: #555566;
+    --soft: #888899;
+    --danger: #ff4444;
+    --warn: #ff9900;
+    --success: #00e676;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'Space Mono', monospace;
+    --r: 14px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === LAYOUT === */
+  .shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header {
+    padding: 52px 20px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: var(--soft);
+    text-align: right;
+  }
+
+  .header-date strong { display: block; color: var(--text); font-size: 13px; }
+
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 16px calc(80px + var(--safe-bottom));
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* === NAV === */
+  .nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(17,17,21,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding-bottom: var(--safe-bottom);
+    z-index: 100;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-btn.active { color: var(--accent); }
+  .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* === CARDS === */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+    color: var(--text);
+  }
+
+  /* === HOME SCREEN === */
+  .hero-ring {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0 16px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 150px;
+    height: 150px;
+  }
+
+  .ring-wrap svg { transform: rotate(-90deg); }
+
+  .ring-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .ring-pct {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .ring-label { font-size: 10px; color: var(--soft); margin-top: 2px; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-unit { font-size: 10px; color: var(--accent); margin-left: 1px; }
+  .stat-lbl { font-size: 10px; color: var(--soft); margin-top: 4px; }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .qa-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.2s;
+  }
+
+  .qa-btn:active { border-color: var(--accent); }
+  .qa-icon { font-size: 22px; }
+  .qa-text { font-size: 12px; font-weight: 600; color: var(--text); }
+  .qa-sub { font-size: 10px; color: var(--soft); }
+
+  /* === WORKOUT SCREEN === */
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .day-tabs::-webkit-scrollbar { display: none; }
+
+  .day-tab {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--soft);
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.2s;
+  }
+
+  .day-tab.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .workout-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .workout-head {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .workout-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .workout-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 3px;
+  }
+
+  .workout-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .tag-push { background: rgba(200,255,0,0.12); color: var(--accent); }
+  .tag-pull { background: rgba(124,58,237,0.2); color: #a78bfa; }
+  .tag-legs { background: rgba(6,182,212,0.15); color: var(--accent3); }
+  .tag-cardio { background: rgba(255,153,0,0.15); color: var(--warn); }
+  .tag-rest { background: rgba(100,100,120,0.2); color: var(--soft); }
+
+  .workout-sets {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--soft);
+  }
+
+  .workout-body {
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: none;
+  }
+
+  .workout-body.open { display: block; }
+
+  .exercise-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(34,34,48,0.6);
+  }
+
+  .exercise-row:last-child { border-bottom: none; }
+
+  .ex-name { font-size: 13px; font-weight: 500; }
+  .ex-detail { font-size: 11px; color: var(--soft); margin-top: 2px; }
+
+  .ex-check {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .ex-check.done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .ex-check.done::after {
+    content: '✓';
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  /* === TIMETABLE SCREEN === */
+  .time-slot {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .time-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--soft);
+    min-width: 44px;
+    padding-top: 13px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .time-block {
+    flex: 1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s;
+  }
+
+  .time-block:active { opacity: 0.7; }
+
+  .time-block-title { font-size: 13px; font-weight: 600; }
+  .time-block-sub { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+  .tb-sleep { background: rgba(124,58,237,0.25); border: 1px solid rgba(124,58,237,0.3); }
+  .tb-morning { background: rgba(200,255,0,0.12); border: 1px solid rgba(200,255,0,0.2); }
+  .tb-work { background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2); }
+  .tb-gym { background: rgba(255,153,0,0.12); border: 1px solid rgba(255,153,0,0.2); }
+  .tb-meal { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.2); }
+  .tb-free { background: var(--surface); border: 1px solid var(--border); }
+
+  .timetable-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    margin: 20px 44px 20px auto;
+    position: relative;
+  }
+
+  .timetable-dot::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 8px;
+    width: 2px;
+    height: 20px;
+    background: var(--border);
+  }
+
+  /* === MEALS SCREEN === */
+  .macro-bar {
+    height: 8px;
+    background: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .macro-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  .macro-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .macro-name { font-size: 12px; color: var(--soft); }
+  .macro-val { font-family: var(--mono); font-size: 12px; color: var(--text); }
+
+  .calorie-display {
+    text-align: center;
+    padding: 16px 0 8px;
+  }
+
+  .cal-big {
+    font-family: var(--mono);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .cal-label { font-size: 11px; color: var(--soft); margin-top: 4px; }
+  .cal-goal { font-size: 12px; color: var(--text); margin-top: 2px; }
+
+  .meal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-item:last-child { border-bottom: none; }
+  .meal-icon { font-size: 24px; margin-right: 12px; }
+  .meal-name { font-size: 13px; font-weight: 600; }
+  .meal-portion { font-size: 11px; color: var(--soft); margin-top: 2px; }
+  .meal-cals { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); }
+
+  .add-meal-btn {
+    width: 100%;
+    padding: 14px;
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: var(--r);
+    color: var(--soft);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    margin-top: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .add-meal-btn:active { border-color: var(--accent); color: var(--accent); }
+
+  /* === HABITS SCREEN === */
+  .habit-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .habit-row:last-child { border-bottom: none; }
+
+  .habit-emoji { font-size: 26px; flex-shrink: 0; }
+
+  .habit-info { flex: 1; }
+  .habit-name { font-size: 14px; font-weight: 600; }
+  .habit-streak {
+    font-size: 11px;
+    color: var(--soft);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .streak-fire { color: var(--warn); }
+
+  .habit-check {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .habit-check.done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .habit-check.done::after {
+    content: '✓';
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .week-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .wd {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+
+  .wd.done { background: var(--accent); }
+  .wd.partial { background: var(--accent2); }
+
+  /* === MODAL === */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 20px 20px calc(32px + var(--safe-bottom));
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+
+  .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+
+  .field-label { font-size: 11px; color: var(--soft); margin-bottom: 6px; font-weight: 600; letter-spacing: 0.5px; }
+
+  .field-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    margin-bottom: 14px;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .field-input:focus { border-color: var(--accent); }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .btn-cancel {
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--soft);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--r);
+    color: #000;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* === TOAST === */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* === PROGRESS ARC === */
+  circle { transition: stroke-dashoffset 0.6s ease; }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(200,255,0,0.1);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">GRIND</div>
+    <div class="header-date">
+      <strong id="hdr-day">Tuesday</strong>
+      <span id="hdr-date">16 Jun 2026</span>
+    </div>
+  </div>
+
+  <!-- SCREENS -->
+
+  <!-- HOME -->
+  <div class="screen" id="screen-home">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Daily Progress</span>
+        <span class="pill-badge">🔥 7 day streak</span>
+      </div>
+      <div class="hero-ring">
+        <div class="ring-wrap">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="60" fill="none" stroke="#1e1e28" stroke-width="12"/>
+            <circle id="progress-arc" cx="75" cy="75" r="60" fill="none" stroke="#c8ff00" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="188"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ring-pct">50%</div>
+            <div class="ring-label">Complete</div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">2,180<span class="stat-unit">cal</span></div>
+          <div class="stat-lbl">Eaten</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">480<span class="stat-unit">cal</span></div>
+          <div class="stat-lbl">Burned</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">7<span class="stat-unit">h</span></div>
+          <div class="stat-lbl">Sleep</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-actions">
+      <div class="qa-btn" onclick="switchTab('workout')">
+        <div class="qa-icon">🏋️</div>
+        <div>
+          <div class="qa-text">Today's Workout</div>
+          <div class="qa-sub">Push · 6 exercises</div>
+        </div>
+      </div>
+      <div class="qa-btn" onclick="switchTab('schedule')">
+        <div class="qa-icon">📅</div>
+        <div>
+          <div class="qa-text">Timetable</div>
+          <div class="qa-sub">Next: Lunch 13:00</div>
+        </div>
+      </div>
+      <div class="qa-btn" onclick="switchTab('meals')">
+        <div class="qa-icon">🥗</div>
+        <div>
+          <div class="qa-text">Log Meal</div>
+          <div class="qa-sub">1,820 kcal left</div>
+        </div>
+      </div>
+      <div class="qa-btn" onclick="switchTab('habits')">
+        <div class="qa-icon">✅</div>
+        <div>
+          <div class="qa-text">Habits</div>
+          <div class="qa-sub">4 / 6 done</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Upcoming</span>
+      </div>
+      <div class="time-slot" style="margin-bottom:10px">
+        <div class="time-label">13:00</div>
+        <div class="time-block tb-meal" style="margin-bottom:0">
+          <div class="time-block-title">Lunch</div>
+          <div class="time-block-sub">Grilled chicken + rice</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">18:00</div>
+        <div class="time-block tb-gym" style="margin-bottom:0">
+          <div class="time-block-title">Gym Session</div>
+          <div class="time-block-sub">Push Day · 60 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKOUT -->
+  <div class="screen" id="screen-workout" style="display:none">
+    <div class="section-title">Workout Planner</div>
+    <div class="day-tabs" id="day-tabs"></div>
+    <div id="workout-content"></div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="screen" id="screen-schedule" style="display:none">
+    <div class="section-title">Daily Timetable</div>
+    <div id="timetable-content"></div>
+  </div>
+
+  <!-- MEALS -->
+  <div class="screen" id="screen-meals" style="display:none">
+    <div class="section-title">Nutrition</div>
+    <div class="card">
+      <div class="calorie-display">
+        <div class="cal-big" id="cal-display">2,180</div>
+        <div class="cal-label">calories consumed</div>
+        <div class="cal-goal">Goal: 4,000 kcal</div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="macro-row">
+          <span class="macro-name">Protein</span>
+          <span class="macro-val" id="p-val">145g / 180g</span>
+        </div>
+        <div class="macro-bar"><div class="macro-fill" id="p-fill" style="width:80%;background:#c8ff00"></div></div>
+        <br>
+        <div class="macro-row">
+          <span class="macro-name">Carbs</span>
+          <span class="macro-val" id="c-val">210g / 350g</span>
+        </div>
+        <div class="macro-bar"><div class="macro-fill" id="c-fill" style="width:60%;background:#06b6d4"></div></div>
+        <br>
+        <div class="macro-row">
+          <span class="macro-name">Fats</span>
+          <span class="macro-val" id="f-val">65g / 90g</span>
+        </div>
+        <div class="macro-bar"><div class="macro-fill" id="f-fill" style="width:72%;background:#a78bfa"></div></div>
+      </div>
+    </div>
+
+    <div class="card" id="meals-list">
+      <div class="card-header"><span class="card-title">Today's Meals</span></div>
+    </div>
+
+    <button class="add-meal-btn" onclick="openMealModal()">+ Log a Meal</button>
+  </div>
+
+  <!-- HABITS -->
+  <div class="screen" id="screen-habits" style="display:none">
+    <div class="section-title">Daily Habits</div>
+    <div class="card" id="habits-card"></div>
+    <button class="add-meal-btn" onclick="openHabitModal()" style="margin-top:0">+ Add Habit</button>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" onclick="switchTab('home')" id="nav-home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="nav-btn" onclick="switchTab('workout')" id="nav-workout">
+      <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M3 12h18M3 8h3m12 0h3M3 16h3m12 0h3"/></svg>
+      Workout
+    </button>
+    <button class="nav-btn" onclick="switchTab('schedule')" id="nav-schedule">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Schedule
+    </button>
+    <button class="nav-btn" onclick="switchTab('meals')" id="nav-meals">
+      <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      Meals
+    </button>
+    <button class="nav-btn" onclick="switchTab('habits')" id="nav-habits">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Habits
+    </button>
+  </nav>
+</div>
+
+<!-- MEAL MODAL -->
+<div class="modal-overlay" id="meal-modal" onclick="closeModal('meal-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Log a Meal</div>
+    <div class="field-label">MEAL NAME</div>
+    <input class="field-input" id="meal-name" placeholder="e.g. Chicken & Rice" />
+    <div class="field-label">CALORIES</div>
+    <input class="field-input" id="meal-cals" type="number" placeholder="e.g. 450" inputmode="numeric"/>
+    <div class="field-label">PROTEIN (g)</div>
+    <input class="field-input" id="meal-protein" type="number" placeholder="e.g. 40" inputmode="numeric"/>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('meal-modal')">Cancel</button>
+      <button class="btn-primary" onclick="addMeal()">Log It</button>
+    </div>
+  </div>
+</div>
+
+<!-- HABIT MODAL -->
+<div class="modal-overlay" id="habit-modal" onclick="closeModal('habit-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Habit</div>
+    <div class="field-label">HABIT NAME</div>
+    <input class="field-input" id="habit-name" placeholder="e.g. Drink 3L Water" />
+    <div class="field-label">EMOJI</div>
+    <input class="field-input" id="habit-emoji" placeholder="e.g. 💧" maxlength="2"/>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('habit-modal')">Cancel</button>
+      <button class="btn-primary" onclick="addHabit()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// === DATE ===
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const now = new Date(2026,
+```
